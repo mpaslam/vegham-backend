@@ -1,5 +1,24 @@
 
 const mongoose = require('mongoose');
+const { getDefaultBusinessHours } = require('../utils/businessHours');
+
+const dayHoursSchema = new mongoose.Schema(
+      {
+            isOpen: {
+                  type: Boolean,
+                  required: true,
+            },
+            openTime: {
+                  type: String,
+                  default: null,
+            },
+            closeTime: {
+                  type: String,
+                  default: null,
+            },
+      },
+      { _id: false }
+);
 
 const shopSchema = new mongoose.Schema(
       {
@@ -64,6 +83,18 @@ const shopSchema = new mongoose.Schema(
             rejectionReason: {
                   type: String,
                   default: '',
+            },
+            businessHours: {
+                  type: {
+                        monday: { type: dayHoursSchema, required: true },
+                        tuesday: { type: dayHoursSchema, required: true },
+                        wednesday: { type: dayHoursSchema, required: true },
+                        thursday: { type: dayHoursSchema, required: true },
+                        friday: { type: dayHoursSchema, required: true },
+                        saturday: { type: dayHoursSchema, required: true },
+                        sunday: { type: dayHoursSchema, required: true },
+                  },
+                  default: getDefaultBusinessHours,
             },
       },
       { timestamps: true }
